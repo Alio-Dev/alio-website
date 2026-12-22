@@ -1,3 +1,4 @@
+import { asset } from '../../lib/assetUrl';
 import { Download, Check, X } from 'lucide-react';
 import { Seo } from './components/Seo';
 import { PageHeader, Section, Subsection } from './components/DocPrimitives';
@@ -8,10 +9,10 @@ import { SCALES, SEMANTIC_SCALES, CHART_PALETTE } from './data/colors';
 import { BASE } from './nav';
 
 const LOGO_VARIANTS = [
-  { label: 'Gradient (default)', file: '/Alio.svg', bg: 'bg-white', darkText: true },
-  { label: 'Mono navy', file: '/brand/alio-icon-navy.svg', bg: 'bg-white', darkText: true },
-  { label: 'Mono black', file: '/brand/alio-icon-black.svg', bg: 'bg-white', darkText: true },
-  { label: 'Mono white', file: '/brand/alio-icon-white.svg', bg: 'bg-primary-950', darkText: false },
+  { label: 'Gradient (default)', file: asset('/Alio.svg'), bg: 'bg-white', darkText: true },
+  { label: 'Mono navy', file: asset('/brand/alio-icon-navy.svg'), bg: 'bg-white', darkText: true },
+  { label: 'Mono black', file: asset('/brand/alio-icon-black.svg'), bg: 'bg-white', darkText: true },
+  { label: 'Mono white', file: asset('/brand/alio-icon-white.svg'), bg: 'bg-primary-950', darkText: false },
 ];
 
 const TYPE_SPECIMENS = [

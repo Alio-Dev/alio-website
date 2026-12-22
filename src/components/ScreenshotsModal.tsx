@@ -1,3 +1,4 @@
+import { asset } from '../lib/assetUrl';
 import React, { useState } from 'react';
 import { X, Image, Camera, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
@@ -16,22 +17,22 @@ const ScreenshotsModal: React.FC<ScreenshotsModalProps> = ({ isOpen, onClose, ap
   // Define screenshots for each app
   const appScreenshots: { [key: string]: string[] } = {
     'Mwenhu': [
-      '/start.webp',
-      '/Geo Muenho Triagem.webp',
-      '/Geo Muenho Triagem 4.webp',
-      '/Geo Muenho Caminho.webp'
+      asset('/start.webp'),
+      asset('/Geo Muenho Triagem.webp'),
+      asset('/Geo Muenho Triagem 4.webp'),
+      asset('/Geo Muenho Caminho.webp')
     ],
     'Okwenda': [
-      '/Okwenda 1.webp',
-      '/Okwenda 2.webp',
-      '/Okwenda 3.webp',
-      '/Okwenda 4.webp',
-      '/Okwenda 5.webp'
+      asset('/Okwenda 1.webp'),
+      asset('/Okwenda 2.webp'),
+      asset('/Okwenda 3.webp'),
+      asset('/Okwenda 4.webp'),
+      asset('/Okwenda 5.webp')
     ],
     'Kelesa Klean': [
-      '/kelesa 1.webp',
-      '/kelesa 2.webp',
-      '/kelesa 3.webp'
+      asset('/kelesa 1.webp'),
+      asset('/kelesa 2.webp'),
+      asset('/kelesa 3.webp')
     ]
   };
 

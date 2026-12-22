@@ -1,3 +1,4 @@
+import { asset } from '../lib/assetUrl';
 import React from 'react';
 import { X, Phone, Mail, MapPin, Send, User, Building, MessageSquare, Briefcase, CheckCircle } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
@@ -78,7 +79,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
             <div className="bg-gradient-to-br from-blue-700 to-teal-600 p-8 lg:p-12 text-white rounded-l-2xl lg:rounded-r-none rounded-t-2xl lg:rounded-t-2xl">
               <div className="flex items-center space-x-3 mb-8">
                 <img 
-                  src="/Alio.svg" 
+                  src={asset('/Alio.svg')} 
                   alt="Alio Analytics Logo" 
                   className="h-10 w-auto filter brightness-0 invert"
                 />

@@ -1,3 +1,4 @@
+import { asset, download } from '../../lib/assetUrl';
 import {
   Download, FileText, CreditCard, Mail, Presentation, FileSpreadsheet,
   Share2, ImageIcon, Info, FileEdit,
@@ -17,10 +18,10 @@ interface LogoAsset {
 }
 
 const LOGO_PACK: LogoAsset[] = [
-  { icon: ImageIcon, title: 'Logo — gradient', desc: 'Primary lockup, SVG', href: '/Alio.svg' },
-  { icon: ImageIcon, title: 'Symbol — navy', desc: 'Mono navy mark, SVG', href: '/brand/alio-icon-navy.svg' },
-  { icon: ImageIcon, title: 'Symbol — white', desc: 'For dark surfaces, SVG', href: '/brand/alio-icon-white.svg' },
-  { icon: ImageIcon, title: 'Symbol — black', desc: 'Mono black mark, SVG', href: '/brand/alio-icon-black.svg' },
+  { icon: ImageIcon, title: 'Logo — gradient', desc: 'Primary lockup, SVG', href: download('/Alio.svg') },
+  { icon: ImageIcon, title: 'Symbol — navy', desc: 'Mono navy mark, SVG', href: download('/brand/alio-icon-navy.svg') },
+  { icon: ImageIcon, title: 'Symbol — white', desc: 'For dark surfaces, SVG', href: download('/brand/alio-icon-white.svg') },
+  { icon: ImageIcon, title: 'Symbol — black', desc: 'Mono black mark, SVG', href: download('/brand/alio-icon-black.svg') },
 ];
 
 interface EditableFile {
@@ -45,67 +46,67 @@ const K = '/brand-kit';
 const DOCUMENTS: DocAsset[] = [
   {
     icon: CreditCard, title: 'Business card', desc: 'Print-ready · 85×55mm + 3mm bleed',
-    preview: `${K}/alio-business-card-front.png`,
+    preview: asset(`${K}/alio-business-card-front.png`),
     files: [
-      { label: 'Front SVG', href: `${K}/alio-business-card-front.svg` },
-      { label: 'Back SVG', href: `${K}/alio-business-card-back.svg` },
-      { label: 'PNG', href: `${K}/alio-business-card-front.png` },
+      { label: 'Front SVG', href: download(`${K}/alio-business-card-front.svg`) },
+      { label: 'Back SVG', href: download(`${K}/alio-business-card-back.svg`) },
+      { label: 'PNG', href: download(`${K}/alio-business-card-front.png`) },
     ],
-    editable: { format: 'Print PDF', href: `${K}/alio-business-card-print.pdf` },
+    editable: { format: 'Print PDF', href: download(`${K}/alio-business-card-print.pdf`) },
   },
   {
     icon: Mail, title: 'Letterhead', desc: 'A4 · logo header + fiscal footer',
-    preview: `${K}/alio-letterhead.png`,
+    preview: asset(`${K}/alio-letterhead.png`),
     files: [
-      { label: 'SVG', href: `${K}/alio-letterhead.svg` },
-      { label: 'PNG', href: `${K}/alio-letterhead.png` },
+      { label: 'SVG', href: download(`${K}/alio-letterhead.svg`) },
+      { label: 'PNG', href: download(`${K}/alio-letterhead.png`) },
     ],
     editable: {
-      format: 'DOCX', href: `${K}/alio-letterhead.docx`,
-      templateFormat: 'DOTX template', templateHref: `${K}/alio-letterhead.dotx`,
+      format: 'DOCX', href: download(`${K}/alio-letterhead.docx`),
+      templateFormat: 'DOTX template', templateHref: download(`${K}/alio-letterhead.dotx`),
     },
   },
   {
     icon: Presentation, title: 'Presentation template', desc: '16:9 · 8 layouts — title, section, content, two-column, data, quote, team, closing',
-    preview: `${K}/alio-presentation-title.png`,
+    preview: asset(`${K}/alio-presentation-title.png`),
     files: [
-      { label: 'Title', href: `${K}/alio-presentation-title.svg` },
-      { label: 'Section', href: `${K}/alio-presentation-section.svg` },
-      { label: 'Content', href: `${K}/alio-presentation-content.svg` },
+      { label: 'Title', href: download(`${K}/alio-presentation-title.svg`) },
+      { label: 'Section', href: download(`${K}/alio-presentation-section.svg`) },
+      { label: 'Content', href: download(`${K}/alio-presentation-content.svg`) },
     ],
     editable: {
-      format: 'PPTX', href: `${K}/alio-presentation.pptx`,
-      templateFormat: 'POTX template', templateHref: `${K}/alio-presentation.potx`,
+      format: 'PPTX', href: download(`${K}/alio-presentation.pptx`),
+      templateFormat: 'POTX template', templateHref: download(`${K}/alio-presentation.potx`),
     },
   },
   {
     icon: FileText, title: 'Proposal template', desc: 'A4 · cover + structured sections + pricing & signature',
-    preview: `${K}/alio-proposal-cover.png`,
+    preview: asset(`${K}/alio-proposal-cover.png`),
     files: [
-      { label: 'Cover', href: `${K}/alio-proposal-cover.svg` },
-      { label: 'Content', href: `${K}/alio-proposal-content.svg` },
+      { label: 'Cover', href: download(`${K}/alio-proposal-cover.svg`) },
+      { label: 'Content', href: download(`${K}/alio-proposal-content.svg`) },
     ],
     editable: {
-      format: 'DOCX', href: `${K}/alio-proposal.docx`,
-      templateFormat: 'DOTX template', templateHref: `${K}/alio-proposal.dotx`,
+      format: 'DOCX', href: download(`${K}/alio-proposal.docx`),
+      templateFormat: 'DOTX template', templateHref: download(`${K}/alio-proposal.dotx`),
     },
   },
   {
     icon: FileSpreadsheet, title: 'Invoice template', desc: 'A4 · IVA 14% auto-calculated · AGT-compliant',
-    preview: `${K}/alio-invoice-template.png`,
+    preview: asset(`${K}/alio-invoice-template.png`),
     files: [
-      { label: 'SVG', href: `${K}/alio-invoice-template.svg` },
-      { label: 'PNG', href: `${K}/alio-invoice-template.png` },
+      { label: 'SVG', href: download(`${K}/alio-invoice-template.svg`) },
+      { label: 'PNG', href: download(`${K}/alio-invoice-template.png`) },
     ],
-    editable: { format: 'XLSX', href: `${K}/alio-invoice.xlsx` },
+    editable: { format: 'XLSX', href: download(`${K}/alio-invoice.xlsx`) },
   },
   {
     icon: Share2, title: 'Social media kit', desc: 'LinkedIn banner + Instagram post & story',
-    preview: `${K}/alio-social-instagram-post.png`,
+    preview: asset(`${K}/alio-social-instagram-post.png`),
     files: [
-      { label: 'LinkedIn', href: `${K}/alio-social-linkedin-banner.png` },
-      { label: 'IG post', href: `${K}/alio-social-instagram-post.png` },
-      { label: 'IG story', href: `${K}/alio-social-instagram-story.png` },
+      { label: 'LinkedIn', href: download(`${K}/alio-social-linkedin-banner.png`) },
+      { label: 'IG post', href: download(`${K}/alio-social-instagram-post.png`) },
+      { label: 'IG story', href: download(`${K}/alio-social-instagram-story.png`) },
     ],
   },
 ];

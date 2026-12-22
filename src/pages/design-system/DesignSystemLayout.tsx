@@ -1,3 +1,4 @@
+import { asset } from '../../lib/assetUrl';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Search, Sun, X, ArrowUpRight } from 'lucide-react';
@@ -95,7 +96,7 @@ function LayoutInner({ children }: { children: React.ReactNode }) {
         </button>
 
         <Link to={BASE} className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-md">
-          <img src="/Alio.svg" alt="Alio" className="h-7 w-auto" />
+          <img src={asset('/Alio.svg')} alt="Alio" className="h-7 w-auto" />
           <span className="font-display text-h6 text-primary">Design System</span>
         </Link>
 

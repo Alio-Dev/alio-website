@@ -1,3 +1,4 @@
+import { asset } from '../lib/assetUrl';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowLeft } from 'lucide-react';
@@ -58,7 +59,7 @@ const Layout: React.FC<LayoutProps> = ({ children, showBackButton = false, hideT
               </Link>
             )}
             <Link to="/" className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-md">
-              <img src="/Alio.svg" alt="Alio Analytics" className="h-8 w-auto" />
+              <img src={asset('/Alio.svg')} alt="Alio Analytics" className="h-8 w-auto" />
               <span className="hidden font-display text-h6 text-primary sm:inline">Alio Analytics</span>
             </Link>
           </div>

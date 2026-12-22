@@ -1,3 +1,4 @@
+import { asset } from '../lib/assetUrl';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -46,9 +47,9 @@ function HomePage() {
     logo?: string; icon?: LucideIcon; title: string; subtitle: string;
     description: string; features: string[]; status: string; gradient: string; comingSoon: boolean;
   }> = [
-    { logo: '/kelesa.webp', ...t.solutions.kelesaKlean, features: t.solutions.kelesaKlean.features.slice(0, 4), gradient: 'from-green-600 to-emerald-700', comingSoon: true },
-    { logo: '/okwenda.webp', ...t.solutions.okwenda, features: t.solutions.okwenda.features.slice(0, 4), gradient: 'from-blue-600 to-cyan-700', comingSoon: true },
-    { logo: '/Mwenhu.webp', ...t.solutions.mwenhu, features: t.solutions.mwenhu.features.slice(0, 4), gradient: 'from-red-500 to-pink-600', comingSoon: true },
+    { logo: asset('/kelesa.webp'), ...t.solutions.kelesaKlean, features: t.solutions.kelesaKlean.features.slice(0, 4), gradient: 'from-green-600 to-emerald-700', comingSoon: true },
+    { logo: asset('/okwenda.webp'), ...t.solutions.okwenda, features: t.solutions.okwenda.features.slice(0, 4), gradient: 'from-blue-600 to-cyan-700', comingSoon: true },
+    { logo: asset('/Mwenhu.webp'), ...t.solutions.mwenhu, features: t.solutions.mwenhu.features.slice(0, 4), gradient: 'from-red-500 to-pink-600', comingSoon: true },
     { icon: Settings, title: t.solutions.customSolutions.title, subtitle: isPt ? 'Desenvolvimento Sob Medida' : 'Bespoke Development', description: t.solutions.customSolutions.description, features: t.solutions.customSolutions.features, status: isPt ? 'Disponível' : 'Available', gradient: 'from-purple-600 to-indigo-700', comingSoon: false },
   ];
 
@@ -82,7 +83,7 @@ function HomePage() {
       >
         <div className="mx-auto flex h-16 max-w-container items-center justify-between px-4 sm:px-6 lg:px-8">
           <button onClick={() => scrollToSection('home')} className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-md" aria-label="Alio Analytics home">
-            <img src="/Alio.svg" alt="Alio Analytics" className="h-8 w-auto" />
+            <img src={asset('/Alio.svg')} alt="Alio Analytics" className="h-8 w-auto" />
             <span className={cn('hidden font-display text-h6 sm:inline', scrolled ? 'text-primary' : 'text-white')}>
               Alio Analytics
             </span>
@@ -143,7 +144,7 @@ function HomePage() {
 
       {/* ---------- Hero ---------- */}
       <section id="home" className="relative flex min-h-screen items-center justify-center overflow-hidden">
-        <img src="/hero_section_background.webp" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={asset('/hero_section_background.webp')} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-primary-950/60" />
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="animate-float absolute -right-40 -top-40 h-80 w-80 rounded-full bg-gradient-brand opacity-20 blur-3xl" />

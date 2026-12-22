@@ -15,7 +15,7 @@ import type {
   ContentRevision,
 } from './types';
 
-const BUCKET = 'alio';
+const BUCKET = 'alio-site'; // public bucket; uploads go under media/
 
 // ---------------------------------------------------------------------
 // Service pages

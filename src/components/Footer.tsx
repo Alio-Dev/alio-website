@@ -1,3 +1,4 @@
+import { asset } from '../lib/assetUrl';
 import React, { useEffect, useState } from 'react';
 import type { IconType } from 'react-icons';
 import { Mail, Phone, MapPin } from 'lucide-react';
@@ -73,7 +74,7 @@ const Footer: React.FC = () => {
           {/* About */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <img src="/Alio.svg" alt="Alio Analytics Logo" className="h-10 w-auto" />
+              <img src={asset('/Alio.svg')} alt="Alio Analytics Logo" className="h-10 w-auto" />
               <span className="text-lg font-bold">alioanalytics</span>
             </div>
             <p className="text-sm text-blue-100 mb-4">
