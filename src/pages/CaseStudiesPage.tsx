@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import AlioLabsBadge from '../components/AlioLabsBadge';
+import { PROJECT_MEDIA } from '../data/projectMedia';
 import Layout from '../components/Layout';
 import { MarketingHero } from '../components/MarketingHero';
 import { Seo } from '../components/Seo';
@@ -70,7 +72,7 @@ export default function CaseStudiesPage() {
                     <div className="p-6">
                       {c.industry && <Badge variant="brand" size="sm" className="mb-3">{c.industry}</Badge>}
                       <h3 className="font-display text-h5 text-primary transition-colors group-hover:text-brand">{pick(c.title)}</h3>
-                      {c.client && <p className="mt-1 text-caption text-tertiary">{c.client}</p>}
+                      {PROJECT_MEDIA[c.slug]?.own ? <AlioLabsBadge className="mt-2" /> : c.client && <p className="mt-1 text-caption text-tertiary">{c.client}</p>}
                       <p className="mt-3 text-body-s text-secondary">{pick(c.summary)}</p>
                     </div>
                   </Card>

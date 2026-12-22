@@ -9,6 +9,7 @@ import {
 import { useLanguage } from '../hooks/useLanguage';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import ContactModal from '../components/ContactModal';
+import AlioLabsBadge from '../components/AlioLabsBadge';
 import ScreenshotsModal from '../components/ScreenshotsModal';
 import Footer from '../components/Footer';
 import { Seo } from '../components/Seo';
@@ -45,13 +46,13 @@ function HomePage() {
 
   const solutions: Array<{
     logo?: string; icon?: LucideIcon; title: string; subtitle: string;
-    description: string; features: string[]; status: string; gradient: string; comingSoon: boolean; next?: boolean; hasShots?: boolean;
+    description: string; features: string[]; status: string; gradient: string; comingSoon: boolean; next?: boolean; hasShots?: boolean; slug?: string;
   }> = [
     // Next releases first: Booka IT, then Okwenda and Ombembwa.
-    { logo: asset('/booka.svg'), ...t.solutions.bookaIT, features: t.solutions.bookaIT.features.slice(0, 4), gradient: 'from-primary-700 to-primary-900', comingSoon: true, next: true },
-    { logo: asset('/okwenda.webp'), ...t.solutions.okwenda, features: t.solutions.okwenda.features.slice(0, 4), gradient: 'from-blue-600 to-cyan-700', comingSoon: true, hasShots: true },
-    { logo: asset('/ombembwa.webp'), ...t.solutions.ombembwa, features: t.solutions.ombembwa.features.slice(0, 4), gradient: 'from-teal-600 to-emerald-800', comingSoon: true },
-    { logo: asset('/nante.webp'), ...t.solutions.nante, features: t.solutions.nante.features.slice(0, 4), gradient: 'from-amber-600 to-orange-700', comingSoon: true },
+    { logo: asset('/booka.svg'), ...t.solutions.bookaIT, features: t.solutions.bookaIT.features.slice(0, 4), slug: 'booka-it', gradient: 'from-primary-700 to-primary-900', comingSoon: true, next: true },
+    { logo: asset('/okwenda.webp'), ...t.solutions.okwenda, features: t.solutions.okwenda.features.slice(0, 4), slug: 'okwenda-angola', gradient: 'from-blue-600 to-cyan-700', comingSoon: true, hasShots: true },
+    { logo: asset('/ombembwa.webp'), ...t.solutions.ombembwa, features: t.solutions.ombembwa.features.slice(0, 4), slug: 'ombembwa-escuta', gradient: 'from-teal-600 to-emerald-800', comingSoon: true },
+    { logo: asset('/nante.webp'), ...t.solutions.nante, features: t.solutions.nante.features.slice(0, 4), slug: 'nante', gradient: 'from-amber-600 to-orange-700', comingSoon: true },
     { logo: asset('/kelesa.webp'), ...t.solutions.kelesaKlean, features: t.solutions.kelesaKlean.features.slice(0, 4), gradient: 'from-green-600 to-emerald-700', comingSoon: true, hasShots: true },
     { logo: asset('/Mwenhu.webp'), ...t.solutions.mwenhu, features: t.solutions.mwenhu.features.slice(0, 4), gradient: 'from-red-500 to-pink-600', comingSoon: true, hasShots: true },
     { icon: Settings, title: t.solutions.customSolutions.title, subtitle: isPt ? 'Desenvolvimento Sob Medida' : 'Bespoke Development', description: t.solutions.customSolutions.description, features: t.solutions.customSolutions.features, status: isPt ? 'Disponível' : 'Available', gradient: 'from-purple-600 to-indigo-700', comingSoon: false },
@@ -61,7 +62,9 @@ function HomePage() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setIsMenuOpen(false);
   };
-  const openContactModal = () => setIsContactModalOpen(true);
+  const [inquiry, setInquiry] = useState<string>();
+  const openContactModal = () => { setInquiry(undefined); setIsContactModalOpen(true); };
+  const openInquiry = (name: string) => { setInquiry(name); setIsContactModalOpen(true); };
   const openScreenshotsModal = (name: string) => { setSelectedApp(name); setIsScreenshotsModalOpen(true); };
 
   const navLinks = [
@@ -143,7 +146,7 @@ function HomePage() {
         )}
       </nav>
 
-      <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
+      <ContactModal key={inquiry ?? 'general'} project={inquiry} isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
       <ScreenshotsModal isOpen={isScreenshotsModalOpen} onClose={() => { setIsScreenshotsModalOpen(false); setSelectedApp(''); }} appName={selectedApp} onContactClick={openContactModal} />
 
       {/* ---------- Hero ---------- */}
@@ -254,6 +257,14 @@ function HomePage() {
                     <h3 className="mb-2 font-display text-h3">{s.title}</h3>
                     <p className="mb-4 text-body-l font-medium text-white/90">{s.subtitle}</p>
                     <p className="text-body-s text-white/80">{s.description}</p>
+                    {s.slug && (
+                      <div className="mt-4 flex flex-col items-center gap-2">
+                        <AlioLabsBadge />
+                        <Link to={`/case-studies/${s.slug}`} className="text-body-s font-semibold underline underline-offset-4">
+                          {isPt ? 'Ver o projecto' : 'View the project'}
+                        </Link>
+                      </div>
+                    )}
                   </div>
 
                   <div className="mb-6 rounded-xl bg-white/10 p-6 backdrop-blur-sm">
@@ -275,8 +286,8 @@ function HomePage() {
                         {isPt ? 'Ver Screenshots' : 'View Screenshots'}
                       </button>
                     )}
-                    <button onClick={openContactModal} className="inline-flex items-center justify-center gap-2 rounded-md bg-white/20 px-6 py-3 text-body-s font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
-                      {s.comingSoon ? t.solutions.learnMore : isPt ? 'Contactar' : 'Contact us'}
+                    <button onClick={() => openInquiry(s.title)} className="inline-flex items-center justify-center gap-2 rounded-md bg-white/20 px-6 py-3 text-body-s font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+                      {isPt ? 'Pedir informações' : 'Ask about it'}
                       <ArrowRight size={18} />
                     </button>
                   </div>

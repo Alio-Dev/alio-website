@@ -8,9 +8,11 @@ import { submitContactForm } from '../lib/cms/api';
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Project the visitor is asking about, when opened from a project. */
+  project?: string;
 }
 
-const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
+const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, project }) => {
   const { t, currentLanguage } = useLanguage();
   const [state, handleSubmit] = useForm("xvgrqrve");
 
@@ -25,7 +27,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
       phone: String(form.get('phone') ?? '') || undefined,
       company: String(form.get('company') ?? '') || undefined,
       service: String(form.get('service') ?? '') || undefined,
-      message: String(form.get('message') ?? ''),
+      message: (project ? `[${project}] ` : '') + String(form.get('message') ?? ''),
     }).catch(() => { /* Formspree is the source of truth; this mirror is best-effort */ });
     handleSubmit(e);
   };
@@ -127,9 +129,10 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
             {/* Contact Form Side */}
             <div className="p-8 lg:p-12">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">
-                {t.contact.title}
+                {project ? `${currentLanguage === 'pt' ? 'Pedir informações' : 'Ask about'}: ${project}` : t.contact.title}
               </h3>
               <form onSubmit={handleSubmitWithMirror} className="space-y-6">
+                {project && <input type="hidden" name="project" value={project} />}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
@@ -200,6 +203,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                   <select
                     id="service"
                     name="service"
+                    defaultValue={project ? 'digital-solutions' : ''}
                     required
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
                   >
@@ -221,6 +225,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                   <textarea
                     id="message"
                     name="message"
+                    defaultValue={project ? (currentLanguage === 'pt' ? `Gostaria de saber mais sobre o projecto ${project}.` : `I would like to know more about the ${project} project.`) : ''}
                     required
                     rows={4}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"
