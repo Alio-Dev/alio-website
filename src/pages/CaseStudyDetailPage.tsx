@@ -92,7 +92,7 @@ export default function CaseStudyDetailPage() {
             {solution && (
               <div>
                 <h2 className="font-display text-h3 text-primary">{isPt ? 'Solução' : 'Solution'}</h2>
-                <p className="mt-2 text-body-m text-secondary">{solution}</p>
+                <p className="mt-2 whitespace-pre-line text-body-m text-secondary">{solution}</p>
               </div>
             )}
             {results && (

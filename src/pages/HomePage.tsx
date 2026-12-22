@@ -45,11 +45,15 @@ function HomePage() {
 
   const solutions: Array<{
     logo?: string; icon?: LucideIcon; title: string; subtitle: string;
-    description: string; features: string[]; status: string; gradient: string; comingSoon: boolean;
+    description: string; features: string[]; status: string; gradient: string; comingSoon: boolean; next?: boolean; hasShots?: boolean;
   }> = [
-    { logo: asset('/kelesa.webp'), ...t.solutions.kelesaKlean, features: t.solutions.kelesaKlean.features.slice(0, 4), gradient: 'from-green-600 to-emerald-700', comingSoon: true },
-    { logo: asset('/okwenda.webp'), ...t.solutions.okwenda, features: t.solutions.okwenda.features.slice(0, 4), gradient: 'from-blue-600 to-cyan-700', comingSoon: true },
-    { logo: asset('/Mwenhu.webp'), ...t.solutions.mwenhu, features: t.solutions.mwenhu.features.slice(0, 4), gradient: 'from-red-500 to-pink-600', comingSoon: true },
+    // Next releases first: Booka IT, then Okwenda and Ombembwa.
+    { logo: asset('/booka.svg'), ...t.solutions.bookaIT, features: t.solutions.bookaIT.features.slice(0, 4), gradient: 'from-primary-700 to-primary-900', comingSoon: true, next: true },
+    { logo: asset('/okwenda.webp'), ...t.solutions.okwenda, features: t.solutions.okwenda.features.slice(0, 4), gradient: 'from-blue-600 to-cyan-700', comingSoon: true, hasShots: true },
+    { logo: asset('/ombembwa.webp'), ...t.solutions.ombembwa, features: t.solutions.ombembwa.features.slice(0, 4), gradient: 'from-teal-600 to-emerald-800', comingSoon: true },
+    { logo: asset('/nante.webp'), ...t.solutions.nante, features: t.solutions.nante.features.slice(0, 4), gradient: 'from-amber-600 to-orange-700', comingSoon: true },
+    { logo: asset('/kelesa.webp'), ...t.solutions.kelesaKlean, features: t.solutions.kelesaKlean.features.slice(0, 4), gradient: 'from-green-600 to-emerald-700', comingSoon: true, hasShots: true },
+    { logo: asset('/Mwenhu.webp'), ...t.solutions.mwenhu, features: t.solutions.mwenhu.features.slice(0, 4), gradient: 'from-red-500 to-pink-600', comingSoon: true, hasShots: true },
     { icon: Settings, title: t.solutions.customSolutions.title, subtitle: isPt ? 'Desenvolvimento Sob Medida' : 'Bespoke Development', description: t.solutions.customSolutions.description, features: t.solutions.customSolutions.features, status: isPt ? 'Disponível' : 'Available', gradient: 'from-purple-600 to-indigo-700', comingSoon: false },
   ];
 
@@ -232,7 +236,7 @@ function HomePage() {
                   <div className="absolute right-4 top-4">
                     <span className={cn('rounded-full border px-3 py-1 text-caption font-semibold backdrop-blur-sm',
                       s.comingSoon ? 'border-white/30 bg-white/15 text-white' : 'border-white/40 bg-white/20 text-white')}>
-                      {s.comingSoon ? t.solutions.comingSoon : s.status}
+                      {s.next ? s.status : s.comingSoon ? t.solutions.comingSoon : s.status}
                     </span>
                   </div>
 
@@ -265,7 +269,7 @@ function HomePage() {
                   </div>
 
                   <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                    {s.logo && (
+                    {s.hasShots && (
                       <button onClick={() => openScreenshotsModal(s.title)} className="inline-flex items-center justify-center gap-2 rounded-md bg-white/20 px-6 py-3 text-body-s font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
                         <Image size={18} />
                         {isPt ? 'Ver Screenshots' : 'View Screenshots'}
@@ -279,6 +283,13 @@ function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="mb-12 text-center">
+            <Link to="/case-studies" className="inline-flex items-center gap-2 text-body-m font-semibold text-brand hover:underline">
+              {isPt ? 'Ver todos os projectos' : 'See all projects'}
+              <ArrowRight size={18} />
+            </Link>
           </div>
 
           {/* CTA */}

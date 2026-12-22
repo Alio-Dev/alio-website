@@ -59,6 +59,30 @@ export const translations: Record<string, Translation> = {
       learnMore: "Saber Mais",
       downloadApp: "Baixar App",
       comingSoon: "Em Breve",
+      bookaIT: {
+        title: "Booka IT",
+        subtitle: "Do primeiro código à entrevista",
+        description: "Plataforma de aprendizagem com IA que prepara para o emprego em tecnologia, das primeiras linhas de código às entrevistas técnicas.",
+        features: ["Lições em Python e JavaScript", "Código executado no seu dispositivo", "Tutor com IA", "Preparação para entrevistas"],
+        benefits: [],
+        status: "Próximo lançamento"
+      },
+      ombembwa: {
+        title: "Ombembwa Escuta",
+        subtitle: "Fala, que a paz vem",
+        description: "Plataforma angolana de escuta e apoio psicológico online, com o mural anónimo gratuito Desabafos.",
+        features: ["Apoio psicológico online", "Mural anónimo Desabafos", "Em português de Angola", "App para clientes"],
+        benefits: [],
+        status: "Em breve"
+      },
+      nante: {
+        title: "Nante — Não te irrites",
+        subtitle: "O jogo de tabuleiro, agora digital",
+        description: "Jogo de tabuleiro digital de 80 casas, para 2 a 4 jogadores, com dois dados.",
+        features: ["2 a 4 jogadores", "Salas online", "Torneios", "Equipas 2 contra 2"],
+        benefits: [],
+        status: "Em breve"
+      },
       kelesaKlean: {
         title: "Kelesa Klean",
         subtitle: "Gestão de Resíduos e Ecopontos",
@@ -256,6 +280,30 @@ export const translations: Record<string, Translation> = {
       learnMore: "Learn More",
       downloadApp: "Download App",
       comingSoon: "Coming Soon",
+      bookaIT: {
+        title: "Booka IT",
+        subtitle: "From first code to the interview",
+        description: "An AI-powered learning platform that gets people ready for tech jobs, from the first lines of code to technical interviews.",
+        features: ["Python and JavaScript lessons", "Code runs on your device", "AI tutor", "Interview preparation"],
+        benefits: [],
+        status: "Next release"
+      },
+      ombembwa: {
+        title: "Ombembwa Escuta",
+        subtitle: "Speak, and peace will come",
+        description: "An Angolan online listening and psychological support platform, with the free anonymous wall Desabafos.",
+        features: ["Online psychological support", "Anonymous Desabafos wall", "In Angolan Portuguese", "Client app"],
+        benefits: [],
+        status: "Coming soon"
+      },
+      nante: {
+        title: "Nante — Não te irrites",
+        subtitle: "The board game, gone digital",
+        description: "A digital board game of 80 squares for 2 to 4 players, with two dice.",
+        features: ["2 to 4 players", "Online rooms", "Tournaments", "2 vs 2 teams"],
+        benefits: [],
+        status: "Coming soon"
+      },
       kelesaKlean: {
         title: "Kelesa Klean",
         subtitle: "Waste Management & Eco-points",

@@ -69,6 +69,30 @@ export interface Translation {
     learnMore: string;
     downloadApp: string;
     comingSoon: string;
+    bookaIT: {
+      title: string;
+      subtitle: string;
+      description: string;
+      features: string[];
+      benefits: string[];
+      status: string;
+    };
+    ombembwa: {
+      title: string;
+      subtitle: string;
+      description: string;
+      features: string[];
+      benefits: string[];
+      status: string;
+    };
+    nante: {
+      title: string;
+      subtitle: string;
+      description: string;
+      features: string[];
+      benefits: string[];
+      status: string;
+    };
     kelesaKlean: {
       title: string;
       subtitle: string;
